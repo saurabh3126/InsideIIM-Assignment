@@ -1,6 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 
+const analyzeRoutes = require("./routes/analyzeRoutes");
+
 const app = express();
 
 // Middleware
@@ -14,6 +16,9 @@ app.get("/", (req, res) => {
         message: "Welcome to the AI Investment Research Agent API 🚀"
     });
 });
+
+// API Routes
+app.use("/api", analyzeRoutes);
 
 // Start Server
 const PORT = 5000;
