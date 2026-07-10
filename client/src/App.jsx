@@ -1,30 +1,14 @@
-import { useEffect, useState } from "react";
-import api from "./services/api";
+import Header from "./components/layout/Header";
+import SearchBar from "./components/search/SearchBar";
+import ResearchProgress from "./components/progress/ResearchProgress";
 
 function App() {
-  const [message, setMessage] = useState("");
-
-  useEffect(() => {
-    const fetchBackend = async () => {
-      try {
-        const response = await api.get("/");
-        setMessage(response.data.message);
-      } catch (error) {
-        console.error(error);
-        setMessage("Backend connection failed!");
-      }
-    };
-
-    fetchBackend();
-  }, []);
-
   return (
-    <div className="min-h-screen flex flex-col justify-center items-center">
-      <h1 className="text-4xl font-bold mb-6">
-        AI Investment Research Agent
-      </h1>
-
-      <p className="text-xl">{message}</p>
+    <div className="min-h-screen bg-slate-950">
+      <Header />
+      <SearchBar />
+      <ResearchProgress />
+      
     </div>
   );
 }
