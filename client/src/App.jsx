@@ -3,6 +3,7 @@ import { useState } from "react";
 import Header from "./components/layout/Header";
 import SearchBar from "./components/search/SearchBar";
 import ResearchProgress from "./components/progress/ResearchProgress";
+import CompanyCard from "./components/dashboard/CompanyCard";
 
 function App() {
   const [analysis, setAnalysis] = useState(null);
@@ -21,9 +22,7 @@ function App() {
             Search for a company to view the analysis.
           </div>
         ) : (
-          <pre className="overflow-auto rounded-lg border border-slate-800 bg-slate-900 p-6 text-left text-green-400">
-            {JSON.stringify(analysis, null, 2)}
-          </pre>
+          <CompanyCard company={analysis.company} />
         )}
       </div>
     </div>

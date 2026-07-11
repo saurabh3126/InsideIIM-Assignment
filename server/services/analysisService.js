@@ -1,44 +1,36 @@
 const { getCompanyProfile } = require("./companyService");
+const { getFinancialData } = require("./financialService");
 
 const analyzeCompany = async (companyName) => {
-  // Fetch real company profile
-  const profile = await getCompanyProfile(companyName);
+  // Fetch company profile
+  const company = await getCompanyProfile(companyName);
+
+  // Fetch financial data using ticker
+  const financial = await getFinancialData(company.ticker);
 
   return {
     company: {
-      name: profile.name,
-      ticker: profile.ticker,
-      country: profile.country,
-      currency: profile.currency,
-      exchange: profile.exchange,
-      industry: profile.finnhubIndustry,
-      ipo: profile.ipo,
-      logo: profile.logo,
-      marketCap: profile.marketCapitalization,
-      website: profile.weburl,
+      name: company.name,
+      ticker: company.ticker,
+      country: company.country,
+      exchange: company.exchange,
+      industry: company.finnhubIndustry,
+      marketCap: company.marketCapitalization,
+      website: company.weburl,
+      logo: company.logo,
     },
 
-    // Mock data for now
-    financial: {
-      score: 91,
-      summary: "Strong financial performance with healthy revenue growth.",
-    },
+    financial,
 
     news: {
       sentiment: "Positive",
-      summary: "Recent news coverage is largely positive.",
-    },
-
-    risk: {
-      level: "Medium",
-      summary: "Competition remains the primary business risk.",
+      summary: "News integration coming next.",
     },
 
     recommendation: {
-      decision: "BUY",
-      confidence: 90,
-      reasoning:
-        "Strong fundamentals, positive news sentiment, and stable financial growth.",
+      decision: "Pending",
+      confidence: null,
+      reasoning: "AI analysis will be added after news integration.",
     },
   };
 };
